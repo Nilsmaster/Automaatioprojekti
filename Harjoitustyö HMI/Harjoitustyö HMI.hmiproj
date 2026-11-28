@@ -143,6 +143,9 @@
     <Content Include="Imports\Images\cloud-connect-read-write-pressed.svg">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Imports\Images\confirm_pressed.svg">
+      <SubType>Content</SubType>
+    </Content>
     <Content Include="Imports\Images\connection-normal.svg">
       <SubType>Content</SubType>
     </Content>

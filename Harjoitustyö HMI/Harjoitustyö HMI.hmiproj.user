@@ -215,23 +215,15 @@
     <RecentColors>[
   {
     "counter": 0,
-    "color": "#FFF61010"
+    "color": "#FF000000"
   },
   {
     "counter": 0,
-    "color": "#FFF41B1B"
+    "color": "#FF0A0A0A"
   },
   {
     "counter": 0,
-    "color": "#FFDD1313"
-  },
-  {
-    "counter": 0,
-    "color": "#FFE71F1F"
-  },
-  {
-    "counter": 0,
-    "color": "#FFED3535"
+    "color": "#FF60B578"
   },
   {
     "counter": 0,
@@ -239,59 +231,67 @@
   },
   {
     "counter": 0,
-    "color": "#FF63AA78"
+    "color": "#FF5D8F6C"
   },
   {
     "counter": 0,
-    "color": "#FF649572"
+    "color": "#FF70BD86"
   },
   {
     "counter": 0,
-    "color": "#FF4F875F"
+    "color": "#FF6AB17E"
   },
   {
     "counter": 0,
-    "color": "#FF63A676"
+    "color": "#FFDCDEE2"
   },
   {
     "counter": 0,
-    "color": "#FF4E8E60"
+    "color": "#FF78C88F"
   },
   {
     "counter": 0,
-    "color": "#FF3D704C"
+    "color": "#FFEBECEF"
   },
   {
     "counter": 0,
-    "color": "#FF2D6B3E"
+    "color": "#FFF0ECEC"
   },
   {
     "counter": 0,
-    "color": "#FF1F522E"
+    "color": "#FFEDEEF1"
   },
   {
     "counter": 0,
-    "color": "#FF80CB96"
+    "color": "#FF82D69A"
   },
   {
     "counter": 0,
-    "color": "#FF609A71"
+    "color": "#FF8EDAA4"
   },
   {
     "counter": 0,
-    "color": "#FF616F65"
+    "color": "#FFC8C6C6"
   },
   {
     "counter": 0,
-    "color": "#FF6E616F"
+    "color": "#FFCECACA"
   },
   {
     "counter": 0,
-    "color": "#FF5A4C5A"
+    "color": "#FFD4C8C8"
   },
   {
     "counter": 0,
-    "color": "#FFAAA9AA"
+    "color": "#FFEDE8E8"
+  },
+  {
+    "counter": 0,
+    "color": "#FFF9F5F5"
+  },
+  {
+    "counter": 0,
+    "color": "#FFF5EEEE"
   }
 ]</RecentColors>
   </PropertyGroup>

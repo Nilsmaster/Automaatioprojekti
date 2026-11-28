@@ -201,6 +201,117 @@
                     }
                 ]
             },
+            "ADS-PLC.ST_CoolingControlHmi": {
+                "additionalProperties": false,
+                "properties": {
+                    "Param_D": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/REAL"
+                            },
+                            {
+                                "propertyOrder": 5
+                            }
+                        ]
+                    },
+                    "bAuto": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "comment": "Automaatti tila hmi:ltä",
+                                "propertyOrder": 6
+                            }
+                        ]
+                    },
+                    "bManual": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 7
+                            }
+                        ]
+                    },
+                    "bStop": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/BOOL"
+                            },
+                            {
+                                "propertyOrder": 8
+                            }
+                        ]
+                    },
+                    "nMotorManualSpeed": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/INT"
+                            },
+                            {
+                                "comment": "Manuaaliajon nopeus hmi:ltä",
+                                "propertyOrder": 9
+                            }
+                        ]
+                    },
+                    "paramRoomTempSet": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/REAL"
+                            },
+                            {
+                                "propertyOrder": 2
+                            }
+                        ]
+                    },
+                    "param_I": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/REAL"
+                            },
+                            {
+                                "propertyOrder": 4
+                            }
+                        ]
+                    },
+                    "param_P": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/REAL"
+                            },
+                            {
+                                "comment": "--- PID säätimen parametrit hmi:ltä",
+                                "propertyOrder": 3
+                            }
+                        ]
+                    },
+                    "sName": {
+                        "allOf": [
+                            {
+                                "$ref": "tchmi:general#/definitions/STRING%2880%29"
+                            },
+                            {
+                                "comment": "HMI -> PLC",
+                                "propertyOrder": 1
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "sName",
+                    "paramRoomTempSet",
+                    "param_P",
+                    "param_I",
+                    "Param_D",
+                    "bAuto",
+                    "bManual",
+                    "bStop",
+                    "nMotorManualSpeed"
+                ],
+                "type": "object"
+            },
             "ADS-PLC.ST_GeneratorHmi": {
                 "additionalProperties": false,
                 "properties": {
@@ -1244,6 +1355,16 @@
             "MAPPING": "PLC::GVL::nTime_multiplier",
             "SCHEMA": {
                 "$ref": "tchmi:general#/definitions/INT"
+            },
+            "USEMAPPING": true
+        },
+        "ADS.PLC.GVL.stCoolingControl": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "DYNAMIC": true,
+            "MAPPING": "PLC::GVL::stCoolingControl",
+            "SCHEMA": {
+                "$ref": "tchmi:server#/definitions/ADS-PLC.ST_CoolingControlHmi"
             },
             "USEMAPPING": true
         },
@@ -4731,6 +4852,7 @@
                 "ADS.PLC.GVL.nMontakokalleinta": 3,
                 "ADS.PLC.GVL.nSeconds": 3,
                 "ADS.PLC.GVL.nTime_multiplier": 3,
+                "ADS.PLC.GVL.stCoolingControl": 3,
                 "ADS.PLC.GVL.stGenerator": 3,
                 "ADS.PLC.MAIN.fbGenerator.nStart": 3,
                 "ADS.PLC.MAIN.fbGenerator.nStop": 3,

@@ -94,7 +94,7 @@ IF	_eDriveMode = Auto AND (_bManual OR NOT _bAuto) OR
 	
 END_IF
 
-_bPowerReq := _bEnable AND NOT _bQuickStop AND _eState <> Fault;
+_bPowerReq := _bEnable AND NOT _bQuickStop AND _eState <> Fault OR _bManual;
 
 // Hallittu pysäytys
 _bStopping      := (_eState = Operation_enabled) AND NOT _bEnable OR (_eState = Operation_enabled) AND _bModeChange;

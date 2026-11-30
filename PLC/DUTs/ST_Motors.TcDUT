@@ -9,7 +9,7 @@ STRUCT
 	bStop			: BOOL;
 	bManualFw		: BOOL;
 	bManualBw		: BOOL;
-	nManualSpeed	: REAL := 20.0;
+	nManualSpeed	: REAL;
 	bReset			: BOOL;
 	
 END_STRUCT

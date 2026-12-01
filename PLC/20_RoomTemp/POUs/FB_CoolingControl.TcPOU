@@ -142,6 +142,9 @@ END_VAR
 							fCtrlOutput		=> _nPidOut, 
 							nErrorStatus	=> );
 							
+							IF _nPidOut > 0 THEN
+								_nPidOut := 0;
+							END_IF
 							_nPidOutAbs := ABS(_nPidOut);
 							_iMotor.nSpeed := LREAL_TO_INT( MAX(0.0, MIN(100.0, _nPidOutAbs)));
 							

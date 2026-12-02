@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ServerSettings>
-  <TargetNetID>192.168.68.113.1.1</TargetNetID>
+  <TargetNetID>192.168.0.154.1.1</TargetNetID>
   <LogMode>1</LogMode>
   <LogPath>C:\ProgramData\Beckhoff\TF6420 TwinCAT 3 Database Server</LogPath>
   <LogMaxLength>10</LogMaxLength>

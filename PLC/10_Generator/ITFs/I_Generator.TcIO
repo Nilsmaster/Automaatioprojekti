@@ -3,11 +3,29 @@
   <Itf Name="I_Generator" Id="{1575a1ee-c0a7-4780-9734-e59977d26686}">
     <Declaration><![CDATA[INTERFACE I_Generator
 ]]></Declaration>
+    <Property Name="bOff" Id="{2c98af59-5020-408d-af4a-0a841ff34195}">
+      <Declaration><![CDATA[PROPERTY bOff : BOOL]]></Declaration>
+      <Get Name="Get" Id="{510fd797-acdc-4b3a-a704-49bd1ee857f1}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{93cb234a-fd32-4041-ae85-db04a7b1cc75}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
     <Property Name="bRunning" Id="{ac15d8fa-7e3c-4295-8599-132768e1d47a}">
       <Declaration><![CDATA[PROPERTY bRunning : BOOL]]></Declaration>
       <Get Name="Get" Id="{9669bb61-6de5-4b78-875e-cb7f7c72208e}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
+    </Property>
+    <Property Name="bTapahtuma" Id="{6efc8250-2154-498b-ab5e-5511cc629388}">
+      <Declaration><![CDATA[PROPERTY bTapahtuma : BOOL]]></Declaration>
+      <Get Name="Get" Id="{df8b2ae4-d210-49c9-a368-b667be3bb6a2}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{14db8765-5712-45c7-aa9e-64300a1f5629}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
     </Property>
     <Property Name="fAltaanpinta" Id="{3d98cc82-b05d-4981-a7d5-21a57c79d26d}">
       <Declaration><![CDATA[PROPERTY fAltaanpinta : REAL]]></Declaration>

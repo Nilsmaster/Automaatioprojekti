@@ -6,8 +6,8 @@
 VAR
 	nCntr:		INT;
 
-	fbMariaConnection:	FB_SQLDatabaseEvt(sNetID:= '192.168.68.113.1.1', tTimeout:= T#5S);	// DB connection handling
-	fbSQLCommand:		FB_SQLCommandEvt(sNetID:= '192.168.68.113.1.1', tTimeout:= T#5S);	// DB read/write operations
+	fbMariaConnection:	FB_SQLDatabaseEvt(sNetID:= '192.168.0.154.1.1', tTimeout:= T#5S);	// DB connection handling
+	fbSQLCommand:		FB_SQLCommandEvt(sNetID:= '192.168.0.154.1.1', tTimeout:= T#5S);	// DB read/write operations
 	
 	// Structurit tähän	DUT kansiosta
 		// häly..
@@ -20,6 +20,7 @@ VAR
 	nHwrite:			INT := 1;
 	nHread:				INT := 1;
 	nhalyId	:			INT;
+	nTapahtumaId		: INT;
 	stTapahtumaloki:	ST_Tapahtumaloki;
 	sLampotila:			STRING;
 	sTeho:				STRING;
@@ -96,19 +97,19 @@ IF(fbMariaConnection.bConnected AND arrStHalytykset[nHread].nID <> 0 AND NOT bLo
 END_IF
 
 	//Tapahtumalokin kirjoitus 					
-(*
-IF(fbMariaConnection.bConnected (* AND  TAPAHTUMA TRIGGER*) AND NOT bLoggingActive) THEN
+
+IF(fbMariaConnection.bConnected AND stTapahtumaloki.nID <> 0 AND NOT bLoggingActive) THEN
 	bLoggingActive := TRUE;
 	sSQLCmd := CONCAT('INSERT INTO tapahtumaloki (aikaleima, tapahtuma, kuvaus)
 						VALUES (NOW(6), ', CONCAT('$'', concat(stTapahtumaloki.sTapahtuma, CONCAT('$', ', CONCAT('$'', CONCAT(stTapahtumaloki.sKuvaus, '$')'))))));
 
-
+	stTapahtumaloki.nID := 0;
 	fbMariaConnection.CreateCmd(ADR(fbSQLCommand));
 	bSQLExecute	:= TRUE;
 	bWriteRequest	:= FALSE;
 	fbTON_DataSample(IN:=FALSE);
 END_IF
-*)
+
 
 
 	// Execute SQL command
@@ -140,7 +141,8 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[stHalytykset.nID := nhalyId + 1;
+        <ST><![CDATA[nhalyId := nhalyId + 1;
+stHalytykset.nID := nhalyId;
 IF fbLocalTime.bValid THEN
     stHalytykset.tAikaleima := SYSTEMTIME_TO_DT(fbLocalTime.systemTime);
 END_IF
@@ -174,7 +176,33 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[stMittaukset.faltaan_pinta_prosenttia := iLogger.fAltaanpinta;
-stMittaukset.fgeneraattorin_teho_kw	:= iLogger.fgeneraattorin_teho_kw;]]></ST>
+stMittaukset.fgeneraattorin_teho_kw	:= iLogger.fgeneraattorin_teho_kw;
+
+IF iLogger.bTapahtuma THEN
+	
+IF fbLocalTime.bValid THEN
+    stTapahtumaloki.tAikaleima := SYSTEMTIME_TO_DT(fbLocalTime.systemTime);
+END_IF
+	nTapahtumaId := nTapahtumaId + 1;
+	stTapahtumaloki.nID := nTapahtumaId;
+	stTapahtumaloki.sKuvaus := 'Käynnistys';
+	stTapahtumaloki.sTapahtuma := 'Generaattori käynnistetty';
+END_IF
+
+IF iLogger.bOff THEN
+	
+IF fbLocalTime.bValid THEN
+    stTapahtumaloki.tAikaleima := SYSTEMTIME_TO_DT(fbLocalTime.systemTime);
+END_IF
+	nTapahtumaId := nTapahtumaId + 1;
+	stTapahtumaloki.nID := nTapahtumaId;
+	stTapahtumaloki.sKuvaus := 'Sammutus';
+	stTapahtumaloki.sTapahtuma := 'Generaattori sammutettu';
+END_IF
+
+
+iLogger.bTapahtuma := FALSE;
+iLogger.bOff		:= FALSE;]]></ST>
       </Implementation>
     </Method>
     <Method Name="RoomTempLogger" Id="{e73d5902-d04d-41ec-a2d2-a52f23f24d80}">

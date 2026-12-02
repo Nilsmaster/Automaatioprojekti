@@ -2,7 +2,7 @@
 <Database>
   <ID>1</ID>
   <Name>DB</Name>
-  <ServerName>192.168.92.100</ServerName>
+  <ServerName>192.168.92.10</ServerName>
   <DatabaseName>vesivoimaladb</DatabaseName>
   <TableName />
   <Authentication>True</Authentication>

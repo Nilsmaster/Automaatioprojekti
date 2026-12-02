@@ -124,16 +124,22 @@ END_VAR
       <Declaration><![CDATA[METHOD PRIVATE StateMachine : BOOL
 VAR_INPUT
 END_VAR
-]]></Declaration>
+VAR_INST
+	_bReset : BOOL;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE eCoolingState OF
 	
 	E_CoolingControlState.Auto:
 		
-			
+// 			IF _fbBasicPID.fActualValue < _fbBasicPID.fSetpointValue THEN
+// 				_bReset := TRUE;
+// 			ELSE
+				_bReset := FALSE;
+
 			_fbBasicPID(	fSetpointValue	:= REAL_TO_LREAL(_refHmi.paramRoomTempSet), 
 							fActualValue	:= REAL_TO_LREAL(_iRoomTemp.nRoomTemp), 
-							bReset			:= 0, 
+							bReset			:= _bReset, 
 							fCtrlCycleTime	:= 0.01, 
 							fKp				:= _refHmi.param_P, 
 							fTn				:= _refHmi.param_I, 

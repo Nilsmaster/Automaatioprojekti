@@ -17,6 +17,8 @@ VAR
 	fPinnanmuutos:			REAL:=0.0001;
 	nAltaanYlaraja:			BOOL;
 	nAltaanAlaraja:			BOOL;
+	_bTapahtuma:				BOOL;
+	_bOff					: BOOL;
 	
 END_VAR
 ]]></Declaration>
@@ -36,6 +38,25 @@ UpdateHmi();
 
 DataLogger(GVL.fbDataLogger._fbSqlDBMode);]]></ST>
     </Implementation>
+    <Property Name="bOff" Id="{7a44e247-017c-49e8-8144-10dc5efcc53a}">
+      <Declaration><![CDATA[PROPERTY bOff : BOOL]]></Declaration>
+      <Get Name="Get" Id="{31d04ef7-4927-452c-bfef-1682b8f14cf7}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[bOff := _bOff;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{59761920-5518-4663-9f19-08d3824c7704}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_bOff := bOff;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="bRunning" Id="{d3890f3d-e1f0-473f-a185-fc864f743634}">
       <Declaration><![CDATA[PROPERTY bRunning : BOOL]]></Declaration>
       <Get Name="Get" Id="{3156efc5-7954-4410-bf53-0e982b07b640}">
@@ -46,6 +67,25 @@ END_VAR
           <ST><![CDATA[bRunning := bPumpataan OR bTuotetaan;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="bTapahtuma" Id="{65f8ce64-6610-40e2-990f-0a839b128a10}">
+      <Declaration><![CDATA[PROPERTY bTapahtuma : BOOL]]></Declaration>
+      <Get Name="Get" Id="{28bad61c-9677-49f0-8211-5fb5d18e7e5c}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[bTapahtuma := _bTapahtuma;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{1a8b13f9-99e9-421f-aceb-1ec7daf5eb7b}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_bTapahtuma := bTapahtuma;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
     <Method Name="DataLogger" Id="{d558d249-e666-4c13-ae90-2bf2391afc3b}">
       <Declaration><![CDATA[METHOD DataLogger
@@ -247,6 +287,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF _refHmi.bStop THEN
+	_bOff		:= TRUE;
 	_refHmi.bStart:=FALSE;
 	_refHmi.bStop:= FALSE;
 	_nTila:=0;
@@ -258,6 +299,7 @@ CASE _nTila OF
 		bPumpataan:=FALSE;
 		bTuotetaan:=False;
 		IF _refHmi.bStart THEN
+			_bTapahtuma := TRUE;
 			_nTila:=1;
 			_refHmi.bStart:= FALSE;
 		END_IF

@@ -6,8 +6,8 @@
 VAR
 	nCntr:		INT;
 
-	fbMariaConnection:	FB_SQLDatabaseEvt(sNetID:= '192.168.0.154.1.1', tTimeout:= T#5S);	// DB connection handling
-	fbSQLCommand:		FB_SQLCommandEvt(sNetID:= '192.168.0.154.1.1', tTimeout:= T#5S);	// DB read/write operations
+	fbMariaConnection:	FB_SQLDatabaseEvt(sNetID:= '192.168.68.113.1.1', tTimeout:= T#5S);	// DB connection handling
+	fbSQLCommand:		FB_SQLCommandEvt(sNetID:= '192.168.68.113.1.1', tTimeout:= T#5S);	// DB read/write operations
 	
 	// Structurit tähän	DUT kansiosta
 		// häly..
@@ -43,6 +43,7 @@ END_VAR
     tTimeout := T#5S);
 
 fbTON_DataSample.PT	 :=stMittaukset.tKirjoitussykli;
+fbTON_DataSample(IN := TRUE);
 
 // Create 5s/1min write cycle
 //fbTON_DataSample(IN:=bLoggingActive);
@@ -51,7 +52,7 @@ fbTON_DataSample.PT	 :=stMittaukset.tKirjoitussykli;
 bWriteRequest	:= SEL(fbTON_DataSample.Q, bWriteRequest, TRUE);
 
 	// Create connection
-IF(NOT(fbMariaConnection.bConnected) AND bWriteRequest) THEN
+IF(NOT(fbMariaConnection.bConnected) AND bWriteRequest) OR arrStHalytykset[nHread].nID <> 0 OR stTapahtumaloki.nID <> 0 THEN
 	fbMariaConnection.Connect(1);
 END_IF
 
